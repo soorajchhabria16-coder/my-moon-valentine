@@ -7,16 +7,34 @@
     <link rel="stylesheet" href="css/valentine.css" />
   </head>
   <body>
-    <h1 title="choose a date">When shall our stars align?</h1>
-    <form class="form-group" style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
-      <label style="font-size: 1.5rem; color: #fbbf24;">Choose the day, Mi Luna:</label>
-      <div>
-        <input type="date" style="padding: 10px; font-size: 1.2rem; border-radius: 10px; border: 2px solid #fbbf24; background: rgba(255,255,255,0.1); color: #fff;" />
-      </div>
-      <button class="answerButton" type="button" onclick="saveDate()">
-        Proceed, My Moon
-      </button>
-    </form>
+    <div class="night">
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="step active">1</div>
+            <div class="step">2</div>
+            <div class="step">3</div>
+            <div class="step">4</div>
+        </div>
+    </div>
+    <div class="glass-panel center-flex-col">
+        <h1 title="choose a date" class="text-center title-no-margin">When shall our stars align?</h1>
+        <form class="form-group date-form">
+          <label class="input-label" for="date-select">Choose the day, Mi Luna:</label>
+          <div>
+            <input type="date" id="date-select" />
+          </div>
+          <button class="answerButton" type="button" onclick="saveDate()">
+            Proceed, My Moon
+          </button>
+        </form>
+    </div>
     <script src="js/valentine.js"></script>
   </body>
 </html>

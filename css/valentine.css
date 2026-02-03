@@ -1,99 +1,104 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap");
 
-body {
-  text-align: center;
-  margin: 0;
-  padding: 20px;
-  font-family: "Playfair Display", serif;
-  background-color: #0f172a; /* Deep night blue */
-  background-image:
-    radial-gradient(white, rgba(255, 255, 255, 0.2) 2px, transparent 3px),
-    radial-gradient(white, rgba(255, 255, 255, 0.15) 1px, transparent 2px),
-    radial-gradient(white, rgba(255, 255, 255, 0.1) 2px, transparent 3px);
-  background-size:
-    550px 550px,
-    350px 350px,
-    250px 250px;
-  background-position:
-    0 0,
-    40px 60px,
-    130px 270px;
-  color: #fbbf24; /* Gold */
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+:root {
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-border: 1px solid rgba(251, 191, 36, 0.3);
+  --gold-accent: #fbbf24;
+  --gold-glow: 0 0 15px rgba(251, 191, 36, 0.4);
+  --text-primary: #fef3c7;
+  --text-secondary: #d1d5db;
 }
 
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background-color: #0f172a;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  font-family: "Playfair Display", serif;
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+  text-align: center;
+  opacity: 0;
+  animation: pageFadeIn 1s ease-out forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: var(--glass-border);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  margin: 10px;
+}
+
+/* Typography */
 h1,
-#valentineQuestion {
+h2,
+b,
+.title-font,
+#valentineQuestion,
+#foodquestion b {
   font-family: "Cinzel", serif;
-  font-size: 3rem;
-  margin-bottom: 20px;
-  color: #fcd34d;
-  text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+  color: var(--gold-accent);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+#valentineQuestion {
+  font-size: 2rem;
+  margin: 2rem 0;
 }
 
 .rumi-quote {
   font-size: 1.2rem;
   font-style: italic;
-  margin-bottom: 30px;
-  color: #e2e8f0;
+  color: var(--text-secondary);
   max-width: 600px;
   line-height: 1.6;
+  margin: 20px auto;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
-img.responsive {
-  max-width: 90%;
-  height: auto;
-  max-height: 400px;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
-  margin: 20px 0;
-  border: 2px solid #fbbf24;
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.btn-container {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 20px;
+body > * {
+  animation: fadeIn 1.2s ease-out forwards;
 }
 
-.answerButton {
-  padding: 15px 30px;
-  font-size: 1.2rem;
-  cursor: pointer;
-  font-family: "Cinzel", serif;
-  background-color: transparent;
-  color: #fbbf24;
-  border: 2px solid #fbbf24;
-  border-radius: 50px;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
-}
-
-.answerButton:hover {
-  background-color: #fbbf24;
-  color: #0f172a;
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
-  transform: translateY(-2px);
-}
-
-#noButton {
-  border-color: #94a3b8;
-  color: #94a3b8;
-}
-
-#noButton:hover {
-  background-color: #94a3b8;
-  color: #0f172a;
-  box-shadow: 0 0 20px rgba(148, 163, 184, 0.6);
-}
-
-/* Float animation for the image/moon */
+/* Float Animation */
 @keyframes float {
   0% {
     transform: translateY(0px);
@@ -107,66 +112,298 @@ img.responsive {
 }
 
 img.responsive {
+  max-width: 90%;
+  height: auto;
+  max-height: 350px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
+  margin: 20px 0;
+  border: 1px solid var(--gold-accent);
   animation: float 6s ease-in-out infinite;
 }
 
-/* Grid Layouts for Selection Pages */
+/* Whirling Dervish Animation */
+.dervish-container {
+  position: fixed;
+  bottom: -50px;
+  right: -50px;
+  width: 400px;
+  height: 400px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
+  animation: float-dervish 8s ease-in-out infinite;
+}
+
+.dervish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: whirl 20s linear infinite;
+}
+
+.secondary-dervish {
+  position: absolute;
+  top: -50px;
+  right: 150px;
+  width: 60%;
+  height: 60%;
+  opacity: 0.6;
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+@keyframes whirl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-dervish {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.02);
+  }
+}
+
+/* Geometric Pattern Overlay for Glass Panels */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(
+      circle at center,
+      transparent 0%,
+      transparent 2px,
+      var(--gold-accent) 2px,
+      transparent 3px
+    ),
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      var(--gold-accent) 48%,
+      var(--gold-accent) 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      var(--gold-accent) 48%,
+      var(--gold-accent) 52%,
+      transparent 52%
+    );
+  background-size:
+    40px 40px,
+    60px 60px,
+    60px 60px;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 16px;
+}
+
+/* Buttons */
+.btn-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.answerButton {
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--gold-accent);
+  border: 1px solid var(--gold-accent);
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.answerButton:hover {
+  background-color: var(--gold-accent);
+  color: #0f172a;
+  box-shadow: var(--gold-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+#noButton {
+  border-color: #94a3b8;
+  color: #94a3b8;
+  box-shadow: none;
+}
+#noButton:hover {
+  background-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Interactive Selection Grids */
 .food-selection,
 .dessert-selection,
 .activities-selection {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
-  max-width: 800px;
-  width: 100%;
-  margin: 20px 0;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 10px;
 }
 
 .food-item,
 .dessert-item,
 .activity-item {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(251, 191, 36, 0.3);
-  border-radius: 15px;
-  padding: 10px;
-  transition: all 0.3s ease;
+  position: relative;
+  width: 160px;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.food-item:hover,
-.dessert-item:hover,
-.activity-item:hover {
-  background: rgba(251, 191, 36, 0.1);
-  transform: translateY(-5px);
-  box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
 }
 
 .food-item img,
 .dessert-item img,
 .activity-item img {
   width: 100%;
-  height: 120px;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 10px;
+  transition: transform 0.6s ease;
+  filter: brightness(0.6) grayscale(0.2);
 }
 
-label {
-  font-family: "Playfair Display", serif;
-  color: #e2e8f0;
-  font-size: 1.1rem;
+.food-item:hover,
+.dessert-item:hover,
+.activity-item:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--gold-glow);
+  border-color: var(--gold-accent);
+}
+
+.food-item:hover img,
+.dessert-item:hover img,
+.activity-item:hover img {
+  transform: scale(1.1);
+  filter: brightness(1) grayscale(0);
+}
+
+/* Label Styling */
+.food-item label,
+.dessert-item label,
+.activity-item label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 10px 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+  color: #fef3c7;
+  font-size: 0.95rem;
+  text-align: center;
+  justify-content: center;
+  font-family: "Cinzel", serif;
+  pointer-events: none;
+  z-index: 2;
+  text-shadow: 0 2px 4px black;
+}
+
+/* Checkboxes */
+.food-item input[type="checkbox"],
+.dessert-item input[type="checkbox"],
+.activity-item input[type="checkbox"] {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  z-index: 10;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.2s;
+  pointer-events: auto;
 }
 
-input[type="checkbox"] {
-  accent-color: #fbbf24;
-  width: 18px;
-  height: 18px;
+.food-item input[type="checkbox"]:checked,
+.dessert-item input[type="checkbox"]:checked,
+.activity-item input[type="checkbox"]:checked {
+  background: var(--gold-accent);
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 10px var(--gold-accent);
+}
+
+/* Selected State */
+/* Selected State */
+.food-item:has(input:checked),
+.dessert-item:has(input:checked),
+.activity-item:has(input:checked) {
+  border: 2px solid var(--gold-accent);
+  box-shadow: 0 0 25px rgba(251, 191, 36, 0.5);
+  transform: translateY(-5px);
+}
+
+.food-item:has(input:checked)::after,
+.dessert-item:has(input:checked)::after,
+.activity-item:has(input:checked)::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  color: var(--gold-accent);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.food-item:has(input:checked) img,
+.dessert-item:has(input:checked) img,
+.activity-item:has(input:checked) img {
+  filter: brightness(0.4) grayscale(0);
+}
+
+/* Date Picker Styling */
+input[type="date"] {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--gold-accent);
+  color: var(--gold-accent);
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-family: "Cinzel", serif;
+  font-size: 1.2rem;
+  outline: none;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+  transition: all 0.3s;
+}
+
+input[type="date"]:focus {
+  box-shadow: var(--gold-glow);
 }
 
 /* Shooting Star Animation */
@@ -179,6 +416,36 @@ input[type="checkbox"] {
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
+}
+
+/* Rotating Star Field */
+.night::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(1px 1px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0)),
+    radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0, 0, 0, 0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.3;
+  animation: rotate-stars 240s linear infinite;
+}
+
+@keyframes rotate-stars {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .shooting_star {
@@ -194,7 +461,6 @@ input[type="checkbox"] {
     shooting 3000ms ease-in-out infinite;
 }
 
-/* Star positioning */
 .shooting_star:nth-child(1) {
   top: 0;
   left: 50%;
@@ -242,4 +508,243 @@ input[type="checkbox"] {
     transform: translateX(300px) rotate(45deg);
     opacity: 0;
   }
+}
+
+/* Utility Classes for Inline Style Refactoring */
+.text-center {
+  text-align: center;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.question-text {
+  font-family: "Cinzel", serif;
+  font-size: 2.5rem;
+  color: var(--gold-accent);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.center-flex-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.date-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+}
+
+.summary-container {
+  position: relative;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid var(--gold-accent);
+  color: var(--gold-accent);
+  max-width: 90%;
+  width: 400px;
+  margin-top: 20px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.summary-title {
+  font-family: "Cinzel", serif;
+  margin-bottom: 15px;
+}
+
+.summary-content {
+  text-align: left;
+  font-family: "Playfair Display", serif;
+  line-height: 1.6;
+}
+
+.whatsapp-btn {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 1rem;
+}
+
+.input-label {
+  font-size: 1.5rem;
+  color: var(--gold-accent);
+  font-family: "Cinzel", serif;
+}
+
+.relative-z10 {
+  position: relative;
+  z-index: 10;
+}
+
+.title-no-margin {
+  margin: 0;
+  border: none;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .question-text {
+    font-size: 1.5rem;
+  }
+
+  #valentineQuestion {
+    font-size: 1.5rem;
+  }
+
+  .glass-panel {
+    padding: 15px;
+    width: 95%;
+  }
+
+  .food-selection,
+  .dessert-selection,
+  .activities-selection {
+    gap: 10px;
+  }
+
+  .food-item,
+  .dessert-item,
+  .activity-item {
+    width: 135px;
+    height: 190px;
+  }
+
+  .food-item label,
+  .dessert-item label,
+  .activity-item label {
+    font-size: 0.8rem;
+    padding: 30px 5px 10px;
+  }
+
+  .rumi-quote {
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+
+  .btn-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .answerButton {
+    width: 100%;
+    max-width: 280px;
+    font-size: 1rem;
+  }
+
+  /* Date Page Specifics */
+  .input-label {
+    font-size: 1.2rem;
+  }
+}
+
+/* Extra Small Devices */
+@media screen and (max-width: 400px) {
+  .food-item,
+  .dessert-item,
+  .activity-item {
+    width: 6.5rem; /* Approx 104px */
+    height: 10rem; /* 160px */
+  }
+
+  .food-item label,
+  .dessert-item label,
+  .activity-item label {
+    font-size: 0.75rem;
+    padding-top: 25px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .question-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto 10px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+/* Line behind the steps */
+.progress-steps::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: -1;
+  transform: translateY(-50%);
+}
+
+.step {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid var(--text-secondary);
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.step.active {
+  background: var(--gold-accent);
+  color: #0f172a;
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 10px var(--gold-accent);
+  transform: scale(1.2);
+}
+
+.step.completed {
+  background: var(--gold-accent);
+  color: #0f172a;
+  border-color: var(--gold-accent);
+  opacity: 0.7;
+}
+
+.step-label {
+  position: absolute;
+  top: 40px;
+  width: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: var(--gold-accent);
+  white-space: nowrap;
 }

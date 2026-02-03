@@ -23,7 +23,7 @@
 
     <div id="valentineQuestion"><b>Will you be my Valentine?</b></div>
 
-    <img src="sun_moon_ask.png" alt="Sun asking Moon" class="responsive" />
+    <img src="sun_moon_ask_fixed.png" alt="Sun asking Moon" class="responsive" />
 
     <div class="btn-container">
       <button class="answerButton" onclick="location.href = 'thankyou.html'">
@@ -33,6 +33,8 @@
         I'd rather be a star...
       </button>
     </div>
+
+
 
     <script>
       const noButton = document.getElementById("noButton");
@@ -47,7 +49,7 @@
         );
         yesButton.style.fontSize = currentFontSize * 1.5 + "px";
 
-        // Make the no button shrink or run away slightly (optional, but let's stick to growth for now)
+        // Randomly change text
         const messages = [
           "Are you sure, Moon?",
           "But we are destined!",
@@ -55,11 +57,11 @@
           "Just click Yes!",
           "I no no wanna hear no...",
         ];
-
-        // Randomly change text
         const randomMsg = messages[Math.floor(Math.random() * messages.length)];
         noButton.innerText = randomMsg;
       });
+
+
     </script>
   </body>
 </html>

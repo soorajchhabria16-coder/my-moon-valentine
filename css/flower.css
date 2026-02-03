@@ -363,3 +363,10 @@ body{
         transform:translate(-36vmin,1.1vmin) rotateY(-80deg) rotateX(35deg);
     }
 }
+
+@media screen and (max-width: 768px) {
+    #thankyou {
+        font-size: 30px;
+        margin-bottom: 300px;
+    }
+}
