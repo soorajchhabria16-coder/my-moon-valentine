@@ -3,62 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Food Selection</title>
-    <link rel="stylesheet" href="css/food.css" />
+    <title>Celestial Nourishment</title>
+    <link rel="stylesheet" href="css/valentine.css" />
   </head>
   <body>
     <div id="foodquestion">
-      <b>What food would you like to eat?</b>
+      <b>What shall we feast upon under the stars?</b>
     </div>
 
     <div class="food-selection">
       <div class="food-item">
         <img src="food/burgers.jpeg" alt="Burgers, fries and fried chicken" />
-        <label
-          ><input
-            type="checkbox"
-            name="food"
-            value="Burgers, fries and fried chicken"
-          />
-          burgers and fried chicken</label
-        >
+        <label>
+          <input type="checkbox" name="food" value="Burgers, fries and fried chicken" />
+          Classic Feast (Burgers/Fries)
+        </label>
       </div>
       <div class="food-item">
         <img src="food/dog.jpeg" alt="dog" />
-        <label
-          ><input type="checkbox" name="food" value="hotdog" /> hotdog</label
-        >
+        <label><input type="checkbox" name="food" value="hotdog" /> Simple Joy (Hotdog)</label>
       </div>
       <div class="food-item">
         <img src="food/koreanfood.jpeg" alt="koreanfood" />
-        <label
-          ><input type="checkbox" name="food" value="Korean food" /> korean
-          food</label
-        >
+        <label><input type="checkbox" name="food" value="Korean food" /> Eastern Delight (Korean)</label>
       </div>
       <div class="food-item">
         <img src="food/pasta.jpeg" alt="pasta" />
-        <label><input type="checkbox" name="food" value="pasta" /> pasta</label>
+        <label><input type="checkbox" name="food" value="pasta" /> Italian Romance (Pasta)</label>
       </div>
       <div class="food-item">
         <img src="food/pizza.jpeg" alt="pizza" />
-        <label><input type="checkbox" name="food" value="pizza" /> pizza</label>
+        <label><input type="checkbox" name="food" value="pizza" /> Slice of Heaven (Pizza)</label>
       </div>
       <div class="food-item">
         <img src="food/salad.jpeg" alt="salad" />
-        <label><input type="checkbox" name="food" value="salad" /> salad</label>
+        <label><input type="checkbox" name="food" value="salad" /> Earth's Bounty (Salad)</label>
       </div>
       <div class="food-item">
         <img src="food/steak.jpeg" alt="steak" />
-        <label><input type="checkbox" name="food" value="steak" /> steak</label>
+        <label><input type="checkbox" name="food" value="steak" /> Hearty Feast (Steak)</label>
       </div>
       <div class="food-item">
         <img src="food/sushi.jpeg" alt="sushi" />
-        <label><input type="checkbox" name="food" value="sushi" /> sushi</label>
+        <label><input type="checkbox" name="food" value="sushi" /> Ocean's Gift (Sushi)</label>
       </div>
     </div>
-    <button class="button" onclick="location.href='dessert.html'">
-      Continue UWU
+    
+    <button class="answerButton" onclick="saveFood()">
+      To Sweetness...
     </button>
+    <script src="js/valentine.js"></script>
   </body>
 </html>

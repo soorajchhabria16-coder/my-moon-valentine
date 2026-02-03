@@ -1,32 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Be My Valentine</title>
+    <title>For My Moon, Mi Luna</title>
     <link rel="stylesheet" href="css/valentine.css" />
   </head>
   <body>
-    <div id="valentineQuestion"><b>Will you be my valentine?</b></div>
-    <button class="answerButton" onclick="location.href='thankyou.html'">
-      Yes
-    </button>
-    <button class="answerButton" id="noButton">I no no wanna o(╥﹏╥)o</button>
-    <br />
-    <img src="cat.gif" alt="cat asking question" class="responsive" />
+    <div class="night">
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+      <div class="shooting_star"></div>
+    </div>
+    <h1>My Dearest Mi Luna...</h1>
+
+    <div class="rumi-quote">
+      "You are the soul of the soul of the universe, and your name is Love.<br />
+      As the Sun waits for the Moon, my heart waits for you."
+    </div>
+
+    <div id="valentineQuestion"><b>Will you be my Valentine?</b></div>
+
+    <img src="sun_moon_ask.png" alt="Sun asking Moon" class="responsive" />
+
+    <div class="btn-container">
+      <button class="answerButton" onclick="location.href = 'thankyou.html'">
+        Yes, My Sun
+      </button>
+      <button class="answerButton" id="noButton">
+        I'd rather be a star...
+      </button>
+    </div>
 
     <script>
-      document
-        .getElementById("noButton")
-        .addEventListener("click", function () {
-          var yesButton = document.querySelector(
-            'button[onclick*="thankyou.html"]'
-          );
-          var currentFontSize = parseInt(
-            window.getComputedStyle(yesButton).fontSize
-          );
-          yesButton.style.fontSize = currentFontSize + 10 + "px"; // Increase font size by 5px
-        });
+      const noButton = document.getElementById("noButton");
+      const yesButton = document.querySelector(
+        'button[onclick*="thankyou.html"]',
+      );
+
+      noButton.addEventListener("click", function () {
+        // Make the yes button grow
+        let currentFontSize = parseFloat(
+          window.getComputedStyle(yesButton).fontSize,
+        );
+        yesButton.style.fontSize = currentFontSize * 1.5 + "px";
+
+        // Make the no button shrink or run away slightly (optional, but let's stick to growth for now)
+        const messages = [
+          "Are you sure, Moon?",
+          "But we are destined!",
+          "Don't eclipse my heart!",
+          "Just click Yes!",
+          "I no no wanna hear no...",
+        ];
+
+        // Randomly change text
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        noButton.innerText = randomMsg;
+      });
     </script>
   </body>
 </html>

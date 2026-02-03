@@ -3,75 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Activities</title>
-    <link rel="stylesheet" href="css/activities.css" />
+    <title>Cosmic Journeys</title>
+    <link rel="stylesheet" href="css/valentine.css" />
   </head>
   <body>
-    <div id="activityquestion"><b>What are we doing after?</b></div>
+    <div id="activityquestion" style="font-family: 'Cinzel', serif; font-size: 2.5rem; color: #fcd34d; margin-bottom: 20px;">
+      <b>Where shall we wander, my Love?</b>
+    </div>
+    
     <div class="activities-selection">
       <div class="activity-item">
         <img src="activities/aquarium.jpeg" alt="aquarium" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="aquarium"
-          />aquarium</label
-        >
+        <label><input type="checkbox" name="activities" value="aquarium" /> Aquarium</label>
       </div>
       <div class="activity-item">
         <img src="activities/arcade.jpeg" alt="arcade" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="arcade"
-          />arcade</label
-        >
+        <label><input type="checkbox" name="activities" value="arcade" /> Arcade</label>
       </div>
       <div class="activity-item">
         <img src="activities/cinema.jpeg" alt="cinema" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="cinema"
-          />cinema</label
-        >
+        <label><input type="checkbox" name="activities" value="cinema" /> Cinema</label>
       </div>
       <div class="activity-item">
         <img src="activities/keramika.jpeg" alt="ceramics" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="ceramics"
-          />ceramics</label
-        >
+        <label><input type="checkbox" name="activities" value="ceramics" /> Ceramics</label>
       </div>
       <div class="activity-item">
         <img src="activities/kunsthalle.jpeg" alt="kunsthalle" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="kunsthalle"
-          />exhibition</label
-        >
+        <label><input type="checkbox" name="activities" value="kunsthalle" /> Exhibition</label>
       </div>
       <div class="activity-item">
         <img src="activities/park.jpeg" alt="park.jpeg" />
-        <label
-          ><input
-            type="checkbox"
-            name="activities"
-            value="park.jpeg"
-          />park</label
-        >
+        <label><input type="checkbox" name="activities" value="park.jpeg" /> Park Walk</label>
       </div>
     </div>
-    <button class="button" onclick="location.href='lastpage.html'">
-      Last page
+    
+    <button class="answerButton" onclick="saveActivity()">
+      To Forever...
     </button>
+    <script src="js/valentine.js"></script>
   </body>
 </html>
